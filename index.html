@@ -1,0 +1,2351 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARBOHIDRATOS - Bioquímica Dentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark: #0a0e27;
+            --darker: #050912;
+            --light: #f0f4ff;
+            --surface: #1a1f3a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* HEADER Y MENÚ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .hamburger:active {
+            transform: scale(0.9);
+        }
+
+        .menu-container {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            max-height: 0;
+            overflow-y: auto;
+            background: rgba(26, 31, 58, 0.98);
+            transition: max-height 0.4s ease;
+            z-index: 999;
+        }
+
+        .menu-container.active {
+            max-height: 60vh;
+        }
+
+        .menu-content {
+            padding: 15px;
+        }
+
+        .menu-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: var(--surface);
+            border-left: 3px solid var(--primary);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+            color: var(--light);
+        }
+
+        .menu-item:active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            margin-top: 60px;
+            padding: 15px;
+            max-width: 100%;
+            min-height: calc(100vh - 60px);
+        }
+
+        .container {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* SECTIONS */
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            transition: transform 0.3s;
+            font-size: 20px;
+        }
+
+        .section.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        .section.expanded .section-content {
+            max-height: 3000px;
+        }
+
+        .subsection {
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 3px solid var(--secondary);
+            border-radius: 4px;
+        }
+
+        .subsection-title {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* ELEMENTOS 3D */
+        .molecule-3d {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(131, 56, 236, 0.1) 100%);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--primary);
+            margin: 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .molecule-3d::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(131, 56, 236, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.2) 0%, transparent 50%);
+            animation: floatMolecule 6s ease-in-out infinite;
+        }
+
+        @keyframes floatMolecule {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .molecule-text {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* TABLA */
+        .table-container {
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: var(--accent);
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border-radius: 4px 4px 0 0;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        tr:nth-child(even) {
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        /* QUIZ */
+        .quiz-container {
+            background: var(--surface);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+
+        .question {
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .question-title {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .option {
+            background: rgba(131, 56, 236, 0.2);
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:active {
+            background: var(--accent);
+            border-color: var(--primary);
+            transform: scale(0.98);
+        }
+
+        .option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background: rgba(0, 255, 100, 0.2);
+            border-color: #00ff64;
+        }
+
+        .option.incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(0, 255, 100, 0.2);
+            color: #00ff64;
+            border-left: 3px solid #00ff64;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6b6b;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-progress {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 217, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .score-value {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        /* LISTAS Y CONTENIDO */
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .key-point {
+            background: rgba(255, 0, 110, 0.15);
+            border-left: 4px solid var(--secondary);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .formula {
+            background: rgba(0, 217, 255, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border: 1px solid var(--primary);
+            overflow-x: auto;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .title {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 12px;
+                margin: 10px 0;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--primary);
+            margin-top: 30px;
+            border-top: 1px solid var(--primary);
+            font-size: 12px;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(131, 56, 236, 0.2));
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+
+        .info-icon {
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* LOADER */
+        .loader {
+            border: 4px solid rgba(0, 217, 255, 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .tab-btn {
+            padding: 10px 15px;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title">CARBOHIDRATOS</div>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <nav class="menu-container" id="menu">
+        <div class="menu-content">
+            <div class="menu-item" onclick="openSection('intro')">📚 Introducción</div>
+            <div class="menu-item" onclick="openSection('clasificacion')">🔬 Clasificación</div>
+            <div class="menu-item" onclick="openSection('monosacarios')">⚛️ Monosacáridos</div>
+            <div class="menu-item" onclick="openSection('isomeros')">🔄 Isómeros</div>
+            <div class="menu-item" onclick="openSection('disacaridos')">🧬 Disacáridos</div>
+            <div class="menu-item" onclick="openSection('polisacaridos')">📊 Polisacáridos</div>
+            <div class="menu-item" onclick="openSection('glucosaminoglucanos')">🦴 Glucosaminoglucanos</div>
+            <div class="menu-item" onclick="openSection('digestion')">🍽️ Digestión</div>
+            <div class="menu-item" onclick="openSection('transportadores')">🚀 Transportadores</div>
+            <div class="menu-item" onclick="openSection('metabolismo')">⚡ Metabolismo</div>
+            <div class="menu-item" onclick="openSection('quiz')">❓ Quiz (40+ preguntas)</div>
+            <div class="menu-item" onclick="openSection('resumen')">📋 Resumen Final</div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- INTRODUCCIÓN -->
+        <div id="intro" class="container active">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Introducción a Carbohidratos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">ℹ️</span>
+                        <strong>Definición:</strong> Los carbohidratos son moléculas orgánicas compuestas por carbono (C), hidrógeno (H) y oxígeno (O), con fórmula general (CH₂O)ₙ
+                    </div>
+
+                    <div class="molecule-3d">
+                        <div class="molecule-text">C₆H₁₂O₆<br>GLUCOSA</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">¿Dónde encontramos carbohidratos?</div>
+                        <ul>
+                            <li>Cereales, harinas y pan</li>
+                            <li>Frutas y verduras</li>
+                            <li>Legumbres y granos</li>
+                            <li>Productos lácteos</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        📌 Los carbohidratos conforman 55-65% de nuestro plato alimenticio, siendo una fuente importante para las rutas metabólicas
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Otros nombres para carbohidratos</div>
+                        <ul>
+                            <li>Hidratos de carbono</li>
+                            <li>Glúcidos</li>
+                            <li>Azúcares</li>
+                            <li>Sacáridos</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Características químicas</div>
+                        <ul>
+                            <li>Pueden tener nitrógeno, azufre, etc., además de C, O, H</li>
+                            <li>n > 3 (mayormente 4-7)</li>
+                            <li>Son aldehídos o cetonas polihidroxilados</li>
+                            <li>Productos de hidrólisis (ruptura con incorporación de agua)</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">7 Funciones principales</div>
+                        <ol>
+                            <li><strong>Fuentes de energía:</strong> consumo inmediato según lo que comamos</li>
+                            <li><strong>Reserva energética:</strong> glucógeno (animales) y almidón (plantas)</li>
+                            <li><strong>Elementos estructurales:</strong> celulosa y quitina</li>
+                            <li><strong>Interacción celular:</strong> reconocimiento entre células</li>
+                            <li><strong>Macromoléculas:</strong> forman parte de estructuras mayores</li>
+                            <li><strong>Precursores:</strong> de aminoácidos, bases nitrogenadas y ácidos grasos</li>
+                            <li><strong>Antígenos:</strong> parte de los antígenos del grupo sanguíneo</li>
+                        </ol>
+                    </div>
+
+                    <div class="key-point">
+                        🦷 <strong>Importancia Odontológica:</strong> Las digestiones empiezan en la boca, donde los carbohidratos son precursores de moléculas que utilizan microrganismos bucales, produciendo PEC y contribuyendo a la formación de biopelícula.
+                    </div>
+
+                    <div class="key-point" style="background: rgba(255, 0, 110, 0.25);">
+                        ⚠️ <strong>CRÍTICO:</strong> LOS CARBOHIDRATOS SON LOS PRINCIPALES PRODUCTORES CARIÓGENOS
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLASIFICACIÓN -->
+        <div id="clasificacion" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Clasificación de Carbohidratos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">📊</span>
+                        <strong>Clasificación según número de unidades de azúcar</strong>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">1. MONOSACÁRIDOS (osas)</div>
+                        <p>Formados por una sola molécula</p>
+                        <ul>
+                            <li><strong>Simples:</strong> un solo tipo de monosacárido
+                                <ul>
+                                    <li>Triosas (3C)</li>
+                                    <li>Tetrosas (4C)</li>
+                                    <li>Pentosas (5C)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Derivados:</strong> sufren reacciones químicas
+                                <ul>
+                                    <li>Aminoazúcares</li>
+                                    <li>Azúcares alcoholes</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">2. ÓSIDOS (varios monosacáridos)</div>
+                        <ul>
+                            <li><strong>Holósidos:</strong> diferentes monosacáridos
+                                <ul>
+                                    <li>Oligosacáridos (2-10 monosacáridos)
+                                        <ul>
+                                            <li>Disacáridos</li>
+                                            <li>Trisacáridos</li>
+                                        </ul>
+                                    </li>
+                                    <li>Polisacáridos (>10 monosacáridos)
+                                        <ul>
+                                            <li>Homopolisacáridos</li>
+                                            <li>Heteropolisacáridos</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><strong>Heterósidos:</strong> no solo carbohidratos
+                                <ul>
+                                    <li>Con proteínas: glucoproteínas o proteoglucanos</li>
+                                    <li>Con lípidos: glucolípidos</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>Grupo Sanguíneo</th>
+                                <th>Antígenos</th>
+                                <th>Anticuerpos</th>
+                            </tr>
+                            <tr>
+                                <td>A</td>
+                                <td>A antígeno</td>
+                                <td>Anti-B</td>
+                            </tr>
+                            <tr>
+                                <td>B</td>
+                                <td>B antígeno</td>
+                                <td>Anti-A</td>
+                            </tr>
+                            <tr>
+                                <td>AB</td>
+                                <td>A y B antígenos</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td>O</td>
+                                <td>Ninguno</td>
+                                <td>Anti-A y Anti-B</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MONOSACÁRIDOS -->
+        <div id="monosacarios" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Monosacáridos - Estructura y Nomenclatura
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">⚛️</span>
+                        <strong>Monosacárido:</strong> Carbohidrato más simple con una sola función aldehído o cetona
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Clasificación por carbono carbonílico</div>
+                        <ul>
+                            <li><strong>Aldosas (aldehído):</strong> el doble enlace C=O está en el primer carbono
+                                <div class="formula">R-CHO (Grupo aldehído en C1)</div>
+                            </li>
+                            <li><strong>Cetosas (cetona):</strong> el doble enlace C=O está en el segundo carbono
+                                <div class="formula">R-CO-R' (Grupo cetona en C2)</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Clasificación por número de carbonos</div>
+                        <ul>
+                            <li><strong>Triosas:</strong> 3 carbonos (C₃)</li>
+                            <li><strong>Tetrosas:</strong> 4 carbonos (C₄)</li>
+                            <li><strong>Pentosas:</strong> 5 carbonos (C₅) - Ribosa, Desoxirribosa</li>
+                            <li><strong>Hexosas:</strong> 6 carbonos (C₆) - Glucosa, Fructosa, Galactosa</li>
+                        </ul>
+                    </div>
+
+                    <div class="molecule-3d">
+                        <div class="molecule-text">ESTRUCTURA DE MONOSACÁRIDO<br>C₆H₁₂O₆</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">NOMENCLATURA de Monosacáridos</div>
+                        <div class="formula">
+                            Prefijo (grupo funcional) + Nº de carbonos + Sufijo "osa"
+                        </div>
+                        <p><strong>Ejemplo: ALDOHEXOSA</strong></p>
+                        <ul>
+                            <li>Prefijo: <strong>aldo</strong> (aldehído)</li>
+                            <li>Nº carbonos: <strong>6</strong></li>
+                            <li>Sufijo: <strong>osa</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        💧 <strong>¿Por qué muchos OH (hidroxilos):</strong> Al ser polihidroxilados, les permite ser solubles en agua, gracias a puentes de hidrógeno que forman con el agua
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Principales Hexosas de importancia fisiológica</div>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Azúcar</th>
+                                    <th>Fuente</th>
+                                    <th>Importancia Bioquímica</th>
+                                    <th>Importancia Clínica</th>
+                                </tr>
+                                <tr>
+                                    <td>D-Glucosa</td>
+                                    <td>Jugos de frutas, cereales, miel</td>
+                                    <td>Principal combustible metabólico</td>
+                                    <td>Se excreta en orina (glucosuria) en diabetes</td>
+                                </tr>
+                                <tr>
+                                    <td>D-Fructosa</td>
+                                    <td>Frutas, miel, jarabe</td>
+                                    <td>Se metaboliza fácilmente por glucosa</td>
+                                    <td>Intolerancia hereditaria → acumulación de fructosa</td>
+                                </tr>
+                                <tr>
+                                    <td>D-Galactosa</td>
+                                    <td>Lactosa (leche)</td>
+                                    <td>Sintetizada en glándula mamaria para lactosa</td>
+                                    <td>Galactosemia hereditaria → cataratas</td>
+                                </tr>
+                                <tr>
+                                    <td>D-Manosa</td>
+                                    <td>Gomas, manano vegetal</td>
+                                    <td>Glucoproteína constituyente</td>
+                                    <td>N/A</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISÓMEROS -->
+        <div id="isomeros" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Isómeros y Configuración
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🔄</span>
+                        <strong>Isómeros:</strong> Moléculas con misma fórmula molecular pero estructura diferente
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Isómeros Constitucionales</div>
+                        <p>Difieren en el orden en que están dispuestos los átomos</p>
+                        <ul>
+                            <li>Gliceraldehido vs. Dihidroxiacetona</li>
+                            <li>Fórmula: C₃H₆O₃ pero estructuras diferentes</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Estereoisómeros</div>
+                        <p>Átomos en mismo orden pero ordenamiento espacial diferente</p>
+                        <ul>
+                            <li><strong>Enantiómeros:</strong> Imágenes especulares no superponibles
+                                <ul>
+                                    <li>D-gliceraldehído (derecha)</li>
+                                    <li>L-gliceraldehído (izquierda)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Diasteroisómeros:</strong> NO son imágenes especulares
+                                <ul>
+                                    <li>D-altrosa vs D-glucosa</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        💡 <strong>Isómeros "D" y "L":</strong> El penúltimo hidroxilo cambia de posición y dependiendo de su ubicación será "D" (derecha) o "L" (izquierda)
+                    </div>
+
+                    <div class="key-point" style="background: rgba(0, 217, 255, 0.15);">
+                        ⚡ <strong>IMPORTANTE:</strong> Los carbohidratos "L" son absorbidos más rápido por el organismo
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Epímeros</div>
+                        <p>Difieren en uno de sus átomos de carbono asimétricos</p>
+                        <ul>
+                            <li>D-glucosa vs D-manosa (diferencia en C2)</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Anómeros</div>
+                        <p>Isómeros que difieren en un nuevo átomo de carbono asimétrico que se forma al cerrarse el anillo</p>
+                        <ul>
+                            <li>α-D-glucosa (grupo OH abajo)</li>
+                            <li>β-D-glucosa (grupo OH arriba)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        🔬 <strong>Carbono Anomérico:</strong> El carbono que hace el enlace consigo mismo. Si está del lado derecho es "α" y si está a la izquierda es "β"
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Principales isómeros "D" de la ribosa</div>
+                        <ul>
+                            <li>D-Ribosa</li>
+                            <li>D-Arabinosa</li>
+                            <li>D-Xylosa</li>
+                            <li>D-Lyxosa</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        📝 <strong>FÓRMULAS DE REPRESENTACIÓN:</strong>
+                        <div style="margin-top: 10px;">
+                            <strong>Fischer:</strong> Proyección lineal - Derecha, Izquierda, Grupo terminal arriba
+                            <br>
+                            <strong>Haworth:</strong> Proyección cíclica - Abajo, Arriba, Grupo terminal arriba
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Formación de Estructuras Cíclicas
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">⭕</span>
+                        Los azúcares de 4 o más carbonos forman estructuras cíclicas en solución acuosa
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Proceso de Ciclación</div>
+                        <ul>
+                            <li>Reaccionan consigo mismas</li>
+                            <li>Producen un enlace <strong>HEMIACETAL</strong> entre el grupo aldehído y el grupo alcohol</li>
+                            <li>La reacción es <strong>REVERSIBLE</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="molecule-3d">
+                        <div class="molecule-text">HEMIACETAL<br>Enlace intramolecular</div>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(255, 0, 110, 0.15);">
+                        📚 <strong>IMPORTANTE PARA EXAMEN:</strong>
+                        <div style="margin-top: 10px;">
+                            Si nos mandan a ciclar, siempre uniremos el carbono del enlace al penúltimo carbono.
+                            <br>Lo de furanosa y piranosa aplica si nos preguntan qué tipo de anillo es.
+                            <br>Para saber si es "alfa" o "beta" debemos tener la estructura ciclada
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Tipos de anillos por tipo de azúcar</div>
+                        <ul>
+                            <li><strong>Aldosas (grupo aldehído):</strong>
+                                <ul>
+                                    <li>Anillo de piranosa: C5 y C1</li>
+                                    <li>Anillo de furanosa: C4 y C1</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cetosas (grupo cetónico):</strong>
+                                <ul>
+                                    <li>Anillo de furanosa: C5 y C2</li>
+                                    <li>Anillo de piranosa: C6 y C2</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DISACÁRIDOS -->
+        <div id="disacaridos" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Disacáridos y Formación de Glucósidos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🧬</span>
+                        <strong>Formación:</strong> Hemiacetal + hemicetal + alcohol → Acetal + cetal
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Proceso de Glucosilación</div>
+                        <ul>
+                            <li>Producción de una molécula de agua (H₂O)</li>
+                            <li>Entre el carbono anomérico del primer monosacárido</li>
+                            <li>Y el carbono 4 del segundo monosacárido</li>
+                            <li>Formando un <strong>enlace glucosídico (O-glucosídico)</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="molecule-3d">
+                        <div class="molecule-text">ENLACE O-GLUCOSÍDICO<br>Disacárido formado</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Nomenclatura de Disacárido</div>
+                        <ul>
+                            <li>Los carbonos que intervienen en la unión: 1-1, 1-2, 1-4, 1-6</li>
+                            <li><strong>1-4:</strong> Enlaces lineales</li>
+                            <li><strong>1-6:</strong> Enlaces ramificados (como en glucógeno)</li>
+                            <li>Los disacáridos pueden tener <strong>extremos reductores</strong> o <strong>no reductores</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(0, 217, 255, 0.15);">
+                        🎯 <strong>PREGUNTA DE EXAMEN:</strong>
+                        <div style="margin-top: 10px;">
+                            CASI SIEMPRE SERÁN "D"<br>
+                            EL PRIMER SUFIJO ES "SIL"<br>
+                            EL SEGUNDO "OSA"<br>
+                            OJO CON EL OH DEL GRUPO FUNCIONAL PARA ESCRIBIR SI ES ALFA O BETA
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Disacáridos de importancia fisiológica</div>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Azúcar</th>
+                                    <th>Composición</th>
+                                    <th>Fuente</th>
+                                    <th>Importancia Clínica</th>
+                                </tr>
+                                <tr>
+                                    <td>Sacarosa</td>
+                                    <td>α-D-glucopiranosil-(1→2)-β-D-fructofuranosida</td>
+                                    <td>Azúcar de caña, remolacha</td>
+                                    <td>Intolerancia a la sacarosa → diarrea y flatulencia</td>
+                                </tr>
+                                <tr>
+                                    <td>Lactosa</td>
+                                    <td>α-D-galactopiranosil-(1→4)-β-D-glucopiranos</td>
+                                    <td>Leche y preparaciones lácteas</td>
+                                    <td>Intolerancia a la lactosa → diarrea y flatulencia</td>
+                                </tr>
+                                <tr>
+                                    <td>Maltosa</td>
+                                    <td>α-D-glucopiranosil-(1→4)-D-glucopiranos</td>
+                                    <td>Hidrólisis enzimática del almidón, cereales</td>
+                                    <td>N/A</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        🔴 <strong>Extremo Reductor:</strong> Lado con el grupo aldehído o cetónico libre<br>
+                        🟢 <strong>Extremo No Reductor:</strong> Lado sin grupo funcional libre
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POLISACÁRIDOS -->
+        <div id="polisacaridos" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Polisacáridos - Características y Tipos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">📊</span>
+                        <strong>Características generales:</strong>
+                    </div>
+
+                    <ul>
+                        <li>La secuencia de residuos monoméricos define su estructura primaria</li>
+                        <li>Estructuras primarias sencillas, generalmente un solo tipo monomérico</li>
+                        <li>Longitud indefinida (depende de requerimientos energéticos)</li>
+                    </ul>
+
+                    <div class="subsection">
+                        <div class="subsection-title">1. HOMOPOLISACÁRIDOS</div>
+                        <p>Un solo tipo de monosacárido</p>
+
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(0, 217, 255, 0.1); border-left: 3px solid var(--primary); border-radius: 4px;">
+                            <strong>A. DE RESERVA ENERGÉTICA</strong>
+                        </div>
+
+                        <ul style="margin-top: 10px;">
+                            <li><strong>ALMIDÓN (lo que consumimos)</strong>
+                                <ul>
+                                    <li>Polímero de D-glucosa</li>
+                                    <li>Molécula de reserva energética en plantas</li>
+                                    <li>Abundante en vegetales (cereales, papa)</li>
+                                    <li>Conformado por dos polisacáridos: amilosa y amilopectina</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>GLUCÓGENO</strong>
+                                <ul>
+                                    <li>Carbohidrato de reserva energética en vertebrados</li>
+                                    <li>Se encuentra en: hígado y músculo esquelético</li>
+                                    <li>Enlaces α-1-4 y α-1-6 (muy ramificado)</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(255, 0, 110, 0.1); border-left: 3px solid var(--secondary); border-radius: 4px;">
+                            <strong>B. ESTRUCTURALES</strong>
+                        </div>
+
+                        <ul style="margin-top: 10px;">
+                            <li><strong>CELULOSA</strong>
+                                <ul>
+                                    <li>Polímero lineal de glucosa</li>
+                                    <li>Estructura más abundante en la naturaleza</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>QUITINA</strong>
+                                <ul>
+                                    <li>Similar a celulosa con grupos amino</li>
+                                    <li>Estructura en artrópodos y hongos</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">VENTAJAS DE LA RAMIFICACIÓN DEL GLUCÓGENO</div>
+                        <ul>
+                            <li>Incrementa la solubilidad del glucógeno</li>
+                            <li>Aumenta el número de residuos terminales donde actúan enzimas</li>
+                            <li>Incrementa la velocidad de síntesis o degradación</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(131, 56, 236, 0.15);">
+                        ⏱️ <strong>EL GLUCÓGENO DURA 24 HORAS</strong>
+                    </div>
+
+                    <div class="key-point">
+                        🧬 <strong>GLUCOGENINA:</strong> Proteína que actúa como cebador y enzima, cataliza su auto-ensamblaje con actividad intrínseca de glicosil transferasa
+                    </div>
+
+                    <div class="key-point">
+                        💪 <strong>GLUCÓGENO EN MÚSCULO:</strong> Es para consumo propio, NO lo libera porque no tiene glucosa 6-fosfatasa, por lo que no puede liberar glucosa en sangre
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Heteropolisacáridos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🔬</span>
+                        <strong>Heteropolisacáridos:</strong> Polímeros de más de un tipo de monosacárido
+                    </div>
+
+                    <ul>
+                        <li>Forman parte de paredes celulares, fundamental de la matriz extracelular</li>
+                        <li>Repeticiones de un disacárido (a diferencia de los homo)</li>
+                        <li>Contienen un <strong>aminoazúcar</strong> (hidroxilo sustituido con grupo amino)</li>
+                    </ul>
+
+                    <div class="subsection">
+                        <div class="subsection-title">GLUCOSAMINOGLUCANOS (más importantes)</div>
+                        <p>Componentes fundamentales de la matriz extracelular</p>
+
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>GAG</th>
+                                    <th>Disacárido</th>
+                                    <th>Enlaces</th>
+                                    <th>Ubicación/Función</th>
+                                </tr>
+                                <tr>
+                                    <td>Ácido Hialurónico</td>
+                                    <td>Ác. glucurónico - N-acetilglucosamina</td>
+                                    <td>β(1→3) y β(1→4)</td>
+                                    <td>Matriz periodontal, cicatrización</td>
+                                </tr>
+                                <tr>
+                                    <td>Condroitín Sulfato</td>
+                                    <td>Ác. glucurónico - N-acetilgalactosamina-4-sulfato</td>
+                                    <td>β(1→3) y β(1→4)</td>
+                                    <td>Piel, huesos, tendones, dentina</td>
+                                </tr>
+                                <tr>
+                                    <td>Queratán Sulfato</td>
+                                    <td>Galactosa - N-acetilglucosamina-6-sulfato</td>
+                                    <td>β(1→4) y β(1→3)</td>
+                                    <td>Córnea, cartílago</td>
+                                </tr>
+                                <tr>
+                                    <td>Heparina</td>
+                                    <td>Ác. glucurónico-2-sulfato - N-glucosamina-2-sulfato-6-sulfato</td>
+                                    <td>α(1→4) y β(1→4)</td>
+                                    <td>Anticoagulante</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FUNCIONES DEL ÁCIDO HIALURÓNICO</div>
+                        <ul>
+                            <li>El más abundante en la matriz extracelular de tejidos periodontales</li>
+                            <li>Interviene en procesos de reparación tisular y cicatrización</li>
+                            <li>Se encuentra asociado a la matriz colágena del ligamento periodontal</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        🦷 <strong>HIALURONIDASA (bacteriana):</strong> 
+                        <div style="margin-top: 8px;">
+                            Producida por: Porphyromonas gingivalis, Propionibacterium
+                            <br>
+                            Función: Despolimeriza el ácido hialurónico
+                            <br>
+                            Efecto: Favorece la difusión tisular microbiana
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">OTROS GLUCOSAMINOGLUCANOS</div>
+                        <ul>
+                            <li><strong>Condroitín Sulfato:</strong> Tejidos conectivos (piel, huesos, tendones, dentina - estructura más dura del cuerpo)</li>
+                            <li><strong>Heparina:</strong> Anticoagulante</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIGESTIÓN -->
+        <div id="digestion" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Digestión de Carbohidratos
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🍽️</span>
+                        <strong>Carbohidratos de la dieta:</strong> Principalmente polisacáridos, seguidos de disacáridos y monosacáridos
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Procesos involucrados en la digestión</div>
+                        <ul>
+                            <li><strong>1. MECÁNICOS:</strong>
+                                <ul>
+                                    <li>Masticación</li>
+                                    <li>Movimientos peristálticos</li>
+                                </ul>
+                            </li>
+                            <li><strong>2. QUÍMICOS:</strong>
+                                <ul>
+                                    <li>Enzimas digestivas</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FASE BUCAL: α-Amilasa Salival</div>
+                        <p>El proceso de digestión COMIENZA EN LA BOCA</p>
+                        <ul>
+                            <li>Las glándulas salivales secretan α-amilasa salival</li>
+                            <li>Esta enzima degrada parte del polímero de glucosa (almidón)</li>
+                            <li>Activa al masticar, produciendo saliva que se libera</li>
+                            <li><strong>Rompe enlaces glucosídicos α 1-4 (lineales)</strong></li>
+                        </ul>
+
+                        <div class="key-point">
+                            🔬 <strong>BOLUS:</strong> Mezcla de carbohidratos, lípidos y proteínas
+                        </div>
+
+                        <p style="margin-top: 15px;"><strong>Una vez la α-amilasa salival actúa, el bolus llega al estómago con:</strong></p>
+                        <ul>
+                            <li>Maltosa: 2 residuos de glucosa</li>
+                            <li>Maltotriosa: 3 residuos de glucosa</li>
+                            <li>α-dextrinas: 5-9 residuos de glucosa</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(255, 0, 110, 0.25);">
+                        ⚠️ <strong>EN EL ESTÓMAGO NO SUCEDE NADA CON CARBOHIDRATOS:</strong>
+                        <div style="margin-top: 8px;">
+                            NO hay enzimas para seguir degradación
+                            <br>
+                            Se inhibe la α-amilasa salival (pH muy ácido)
+                            <br>
+                            La enzima simplemente se mezcla con las estructuras parcialmente destruidas
+                            <br>
+                            El contenido se denomina QUIMO al pasar al intestino
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FASE INTESTINAL: Duodeno y Páncreas</div>
+                        <p>Ocurre principalmente en el duodeno</p>
+
+                        <ul>
+                            <li>Las células S del duodeno liberan <strong>SECRETINA</strong></li>
+                            <li>Actúa sobre vesícula biliar y páncreas</li>
+                            <li>Aumenta producción de bicarbonato y agua (HCO₃ y H₂O)</li>
+                        </ul>
+
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(0, 217, 255, 0.1); border-left: 3px solid var(--primary); border-radius: 4px;">
+                            <strong>PÁNCREAS: α-Amilasa Pancreática</strong>
+                            <p style="margin-top: 8px; font-size: 13px;">Isoenzima de la α-amilasa salival (misma enzima en órganos diferentes)</p>
+                        </div>
+
+                        <p style="margin-top: 15px;">Continúa rompiendo enlaces glucosídicos α 1-4 y produce:</p>
+                        <ul>
+                            <li>Oligosacáridos de pocas unidades</li>
+                            <li>α-dextrina</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">OLIGOSACARRIDASAS: Enzimas de las vellosidades intestinales</div>
+                        <p>Terminan la degradación por HIDRÓLISIS</p>
+                        <ul>
+                            <li><strong>α-glicosidasa:</strong> Degrada enlaces α 1-4</li>
+                            <li><strong>α-dextrinasa:</strong> Actúa sobre dextrina rompiendo enlaces α 1-6</li>
+                            <li><strong>Lactasa o β-galactosidasa:</strong> Exclusiva para lactosa</li>
+                            <li><strong>Sacarasa:</strong> Degrada la sacarosa</li>
+                        </ul>
+
+                        <div class="key-point" style="background: rgba(255, 0, 110, 0.15);">
+                            ⚠️ <strong>INTOLERANCIA:</strong> Si nos falta una de estas enzimas nos volvemos intolerantes a ese alimento
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRANSPORTADORES -->
+        <div id="transportadores" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Mecanismos de Absorción de Glucosa
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🚀</span>
+                        <strong>Reto:</strong> Los monosacáridos son hidrosolubles pero la membrana es liposoluble, necesitan transportadores
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Principales Transportadores de Glucosa</div>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Transportador</th>
+                                    <th>Ubicación</th>
+                                    <th>Función</th>
+                                    <th>Km</th>
+                                </tr>
+                                <tr>
+                                    <td>GLUT 1</td>
+                                    <td>Eritrocitos, BHE, colon, placenta</td>
+                                    <td>Captación basal de glucosa</td>
+                                    <td>1 mM</td>
+                                </tr>
+                                <tr>
+                                    <td>GLUT 2</td>
+                                    <td>Hígado, páncreas, intestino, riñón</td>
+                                    <td>Remoción exceso y regulación insulina</td>
+                                    <td>15-20 mM</td>
+                                </tr>
+                                <tr>
+                                    <td>GLUT 3</td>
+                                    <td>Neuronas, placenta, riñón</td>
+                                    <td>Captación basal (alta afinidad)</td>
+                                    <td>1 mM</td>
+                                </tr>
+                                <tr>
+                                    <td>GLUT 4</td>
+                                    <td>Músculo, adiposito, corazón</td>
+                                    <td>Captación estimulada por insulina</td>
+                                    <td>5 mM</td>
+                                </tr>
+                                <tr>
+                                    <td>GLUT 5</td>
+                                    <td>Intestino, testículo, riñón</td>
+                                    <td>Absorción de glucosa y fructosa</td>
+                                    <td>N/A</td>
+                                </tr>
+                                <tr>
+                                    <td>SGLT 1</td>
+                                    <td>Intestino delgado, riñón</td>
+                                    <td>Transporte activo dependiente de Na</td>
+                                    <td>Bajo</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Mecanismos específicos</div>
+                        <ul>
+                            <li><strong>SGLT1:</strong> Sodio Na+ y glucosa/galactosa
+                                <ul>
+                                    <li>Transporte activo SECUNDARIO</li>
+                                    <li>Necesita bomba activa para funcionar</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>GLUT5:</strong> Fructosa
+                                <ul>
+                                    <li>Transporte facilitado</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>GLUT2:</strong> Glucosa pasa libremente
+                                <ul>
+                                    <li>Transporte activo facilitado</li>
+                                    <li>La entrada depende ÚNICAMENTE de concentración</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        🔴 <strong>VALORES NORMALES DE GLUCOSA EN SANGRE:</strong>
+                        <div style="margin-top: 8px;">
+                            4-5 mM (milimoles)<br>
+                            O<br>
+                            70-100 mg/dL
+                        </div>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(0, 217, 255, 0.15);">
+                        💡 <strong>PREGUNTA DE EXAMEN:</strong> Si inserto un inhibidor de la bomba sodio-potasio, ¿qué pasa con la glucosa?
+                        <div style="margin-top: 8px; color: var(--secondary);">
+                            RESPUESTA: NO ENTRA A LA CÉLULA, porque el transportador necesita que la bomba esté activa
+                        </div>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(131, 56, 236, 0.15);">
+                        ⭐ <strong>GLUT 4: Único transportador dependiente de INSULINA</strong>
+                        <div style="margin-top: 8px;">
+                            La insulina es una hormona hipoglicemiante (baja glucosa en sangre)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- METABOLISMO -->
+        <div id="metabolismo" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Destino Metabólico y Ciclo Ayuno-Alimentación
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">⚡</span>
+                        <strong>Concepto clave:</strong> Los humanos comemos de manera intermitente pero necesitamos energía constante
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Almacenamiento de energía</div>
+                        <ul>
+                            <li>Ingerimos alimentos que superan necesidades calóricas inmediatas</li>
+                            <li>Almacenamos calorías adicionales en forma de:
+                                <ul>
+                                    <li>Glucógeno hepático y muscular</li>
+                                    <li>Triglicéridos del tejido adiposo</li>
+                                    <li>En cierta medida, proteínas tisulares</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">CICLO AYUNO - ALIMENTACIÓN</div>
+                        <ul>
+                            <li><strong>Post prandial (absortivo):</strong> 0-4 horas después de comer</li>
+                            <li><strong>Post absortivo:</strong> 4-6 horas después de la ingesta</li>
+                            <li><strong>Ayuno corto:</strong> 6 horas a 7 días</li>
+                            <li><strong>Ayuno prolongado:</strong> Más de 7 días</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">ÓRGANOS QUE USAN SOLO GLUCOSA PARA OBTENER ENERGÍA</div>
+                        <ul>
+                            <li>🧠 Cerebro</li>
+                            <li>🩸 Eritrocitos (células rojas)</li>
+                            <li>👁️ Córnea</li>
+                            <li>🫘 Glándulas suprarrenales</li>
+                            <li>🥜 Testículos</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        📌 Por esto es CRÍTICO mantener niveles estables de glucosa en sangre
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">ÓRGANOS GLUCOFORMADORES (que PRODUCEN glucosa)</div>
+                        <ul>
+                            <li><strong>Hígado:</strong> Consume 144 g/día, produce 144 g/día</li>
+                            <li><strong>Riñón:</strong> Menor grado</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">ÓRGANOS GLUCODEPENDIENTES (que CONSUMEN glucosa)</div>
+                        <ul>
+                            <li><strong>Cerebro:</strong> 140 g/día</li>
+                            <li><strong>Eritrocitos y otros órganos hematopoyéticos</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Gluconeogénesis
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">🔄</span>
+                        <strong>Gluconeogénesis:</strong> Degradación de glucógeno / Síntesis de novo de glucosa
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Propósito</div>
+                        <p>Se realiza a partir de precursores no glucídicos y satisface necesidades de glucosa cuando:</p>
+                        <ul>
+                            <li>Disponibilidades derivadas de la dieta son escasas</li>
+                            <li>Reservas de glucógeno son bajas</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Precursores de Gluconeogénesis (NO son carbohidratos)</div>
+                        <ul>
+                            <li>Piruvato</li>
+                            <li>Lactato</li>
+                            <li>Glicerol</li>
+                            <li>Aminoácidos</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Reacciones de Gluconeogénesis</div>
+                        <ul>
+                            <li><strong>1. Formación de fosfoenolpiruvato:</strong>
+                                <div class="formula">
+                                    Piruvato + CO₂ + ATP + H₂O → Oxalacetato + ADP + Pi + 2H⁺<br>
+                                    (piruvato carboxilasa)<br><br>
+                                    Oxalacetato + GTP → Fosfoenolpiruvato + GDP + CO₂<br>
+                                    (fosfoenolpiruvato carboxiquinasa)
+                                </div>
+                            </li>
+
+                            <li><strong>2. Formación de fructosa-6-fosfato:</strong>
+                                <div class="formula">
+                                    Fructosa-1,6-bifosfato + H₂O → Fructosa-6-fosfato + Pi<br>
+                                    (fructosa 1,6-bifosfatasa)
+                                </div>
+                            </li>
+
+                            <li><strong>3. Formación de glucosa:</strong>
+                                <div class="formula">
+                                    Glucosa-6-fosfato + H₂O → Glucosa + Pi<br>
+                                    (glucosa 6-fosfatasa)
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        🔺 <strong>VA DE ABAJO HACIA ARRIBA:</strong> PIRUVATO A GLUCOSA (opuesto a glicólisis)
+                    </div>
+
+                    <div class="key-point" style="background: rgba(131, 56, 236, 0.15);">
+                        🧬 <strong>ENZIMAS REGULABLES:</strong>
+                        <div style="margin-top: 8px;">
+                            - Piruvato carboxilasa<br>
+                            - Fosfoenolpiruvato carboxilasa<br>
+                            - Fructosa 1,6-bifosfatasa<br>
+                            - Glucosa 6-fosfatasa
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        🏥 <strong>UBICACIÓN DE GLUCOSA 6-FOSFATASA:</strong> 
+                        <div style="margin-top: 8px;">
+                            Está unida al retículo endoplasmático
+                            <br>
+                            Solo se encuentra en tejidos que mantienen glucosa en sangre: HÍGADO y en menor grado RIÑÓN
+                            <br>
+                            <strong>¿Cuál es el único órgano que puede liberar glucosa en ayuno?</strong>
+                            <br>
+                            RESPUESTA: HÍGADO (porque es el único con glucosa 6-fosfatasa)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Glicólisis - La ruta del metabolismo de glucosa
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <span class="info-icon">⚡</span>
+                        <strong>Glicólisis:</strong> Ruta catabólica que convierte glucosa (6C) en 2 moléculas de piruvato (3C)
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">EN ANAEROBIOSIS (sin oxígeno)</div>
+                        <ul>
+                            <li>Produce: 2 ATP</li>
+                            <li>Ubicación: Músculo y microorganismos</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">EN AEROBIOSIS (con oxígeno)</div>
+                        <ul>
+                            <li>Combustión completa hasta CO₂ y H₂O</li>
+                            <li>Produce: 30/32 ATP (dependiendo de las lanzaderas)</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FASES DE LA GLICÓLISIS</div>
+                        <ul>
+                            <li><strong>Primera fase: Inversión energética</strong>
+                                <ul>
+                                    <li>Gasta 2 ATP</li>
+                                    <li>Se transforma en 2 moléculas de G3P</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>Segunda fase: Producción de energía</strong>
+                                <ul>
+                                    <li>Produce 4 ATP</li>
+                                    <li>Origina PIRUVATO</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="molecule-3d">
+                        <div class="molecule-text">GLICÓLISIS<br>10 REACCIONES<br>3 IRREVERSIBLES</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FASE AERÓBICA</div>
+                        <p>Los 2 piruvatos originan acetil-CoA que va al ciclo de Krebs y produce energía</p>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">FASE ANAERÓBICA - Vías de Fermentación</div>
+                        <ul>
+                            <li><strong>Alcohólica:</strong> Las bacterias producen etanol</li>
+                            <li><strong>Lactato:</strong> En el músculo y eritrocito (CICLO DE CORI)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point" style="background: rgba(255, 0, 110, 0.25);">
+                        🔴 <strong>HAY 3 REACCIONES IRREVERSIBLES - Donde van a suceder las regulaciones:</strong>
+                        <div style="margin-top: 8px;">
+                            1. Hexoquinasa<br>
+                            2. Fosfofructoquinasa-1<br>
+                            3. Piruvatoquinasa
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">REACCIONES ENZIMÁTICAS CLAVE</div>
+                        <div class="formula">
+                            Glucosa + ATP → Glucosa-6-fosfato + ADP + Pi + 2H⁺<br>
+                            (HEXOQUINASA)
+                        </div>
+
+                        <div class="formula">
+                            Fructosa-6-fosfato + ATP → Fructosa-1,6-bifosfato + ADP<br>
+                            (FOSFOFRUCTOQUINASA)
+                        </div>
+
+                        <div class="formula">
+                            Fosfoenolpiruvato + ADP → Piruvato + ATP<br>
+                            (PIRUVATOQUINASA)
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">REGULACIÓN DE LA GLICÓLISIS - 3 Niveles</div>
+                        <ul>
+                            <li><strong>1. Por modificación de actividad de enzimas regulables:</strong>
+                                <ul>
+                                    <li>Efecto alostérico</li>
+                                    <li>Regulación covalente reversible</li>
+                                    <li>A nivel de transcripción</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>2. Por disponibilidad de coenzimas oxidadas:</strong>
+                                <ul>
+                                    <li>NAD+ / mecanismo importante en anaerobiosis</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>3. Por regulación de transportadores:</strong>
+                                <ul>
+                                    <li>GLUT 4 / insulina</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">REGULACIÓN DE PIRUVATOQUINASA (Isoenzimas)</div>
+                        <ul>
+                            <li><strong>L (Hígado):</strong> Sujeta a regulación por fosforilación
+                                <ul>
+                                    <li>Glucagon: fosforila (inhibe)</li>
+                                    <li>Insulina: desfosforila (activa)</li>
+                                </ul>
+                            </li>
+
+                            <li><strong>M (Músculo y cerebro):</strong> No regulada por fosforilación</li>
+                        </ul>
+
+                        <div class="key-point">
+                            📌 Solo la isoenzima "L" está sujeta a regulación, disminuyendo uso de glucosa en hígado, permitiendo su exportación al cerebro
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">RENDIMIENTO ENERGÉTICO - Oxidación completa de glucosa</div>
+                        <div class="table-container">
+                            <table style="font-size: 12px;">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Producto directo</th>
+                                    <th>ATP final</th>
+                                </tr>
+                                <tr>
+                                    <td>Glicólisis</td>
+                                    <td>2 NADH (citosólico) + 2 ATP</td>
+                                    <td>3 o 5*</td>
+                                </tr>
+                                <tr>
+                                    <td>Oxidación Piruvato</td>
+                                    <td>2 NADH (mitocondrial)</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Acetil-CoA oxidación (Ciclo Krebs)</td>
+                                    <td>6 NADH + 2 FADH₂ + 2 ATP/GTP</td>
+                                    <td>15 + 3 + 2</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"><strong>TOTAL POR GLUCOSA</strong></td>
+                                    <td><strong>30 o 32</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <p style="margin-top: 10px; font-size: 12px;">*Dependiendo de si sincroniza con lanzaderas de electrones<br>
+                        Partiendo de que se sintetizan 2,5 ATP por cada NADH y 1,5 ATP por cada FADH₂</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Metabolismo del Glucógeno
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <div class="subsection-title">GLUCOGENOGÉNESIS (síntesis)</div>
+                        <p><strong>Post prandial:</strong> Se forma glucógeno</p>
+                        <ul>
+                            <li>Glucosa llega y se activa como UDP-glucosa</li>
+                            <li>La enzima glucógeno sintasa integra glucosa una a una con enlaces α 1-4</li>
+                            <li>Enzima ramificante forma enlaces α 1-6</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">GLUCOGENÓLISIS (degradación)</div>
+                        <p><strong>En ayuno:</strong> Se destruye el glucógeno</p>
+                        <ul>
+                            <li>Glucógeno → Glucosa 1-fosfato → Glucosa</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        🔬 <strong>FOSFOGLUCOMUTASA:</strong>
+                        <div style="margin-top: 8px;">
+                            En músculo esquelético: Lleva a glicólisis
+                            <br>
+                            En hígado: Libera glucosa a sangre por la glucosa 6-fosfatasa
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Otros Sustratos - Ciclo de Cori</div>
+                        <ul>
+                            <li><strong>Lactato:</strong> Músculo en anaerobiosis produce lactato. Viaja al hígado y se convierte en glucosa. Regresa al músculo.</li>
+                            <li><strong>Aminoácidos:</strong> Algunos producen piruvato, oxalacetato, fumarato, succinil-CoA</li>
+                            <li><strong>Glicerol:</strong> Solo hígado lo transforma en glicerol 3-fosfato y produce hidroxiacetona (intermediario de glicólisis)</li>
+                        </ul>
+
+                        <div class="key-point">
+                            ❓ <strong>¿Cuál es la molécula que ayuda con glucosa en sangre?</strong>
+                            <br>
+                            <strong>RESPUESTA:</strong> Glucosa 6-fosfato
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">DISACÁRIDOS - EXTRA</div>
+                        <ul>
+                            <li>Sacarosa: glucosa + fructosa</li>
+                            <li>Lactosa: galactosa + glucosa</li>
+                            <li>Maltosa: glucosa + glucosa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="container">
+            <div class="quiz-container">
+                <h2 style="color: var(--primary); margin-bottom: 15px;">❓ Quiz Interactivo - 40+ Preguntas</h2>
+
+                <div class="quiz-progress">
+                    <span id="questionCounter">Pregunta 1 de 40</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <form id="quizForm">
+                    <div id="quizContent"></div>
+                </form>
+
+                <div class="quiz-buttons" style="margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display:none;">← Anterior</button>
+                    <button type="button" class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Siguiente →</button>
+                    <button type="button" class="btn btn-secondary" onclick="submitQuiz()" id="submitBtn" style="display:none;">Enviar</button>
+                </div>
+
+                <div id="scoreCard" class="score-card" style="display:none; margin-top: 30px;">
+                    <div>Tu puntuación final:</div>
+                    <div class="score-value" id="finalScore">0%</div>
+                    <div id="scoreMessage"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUMEN -->
+        <div id="resumen" class="container">
+            <div class="section">
+                <div class="section-title" onclick="toggleSection(this)">
+                    <span class="expand-icon">▼</span>
+                    Resumen Final - Conceptos Clave
+                </div>
+                <div class="section-content">
+                    <div class="key-point">
+                        1️⃣ <strong>FÓRMULA GENERAL:</strong> (CH₂O)ₙ - Siempre C, H, O
+                    </div>
+
+                    <div class="key-point">
+                        2️⃣ <strong>CLASIFICACIÓN:</strong> Monosacáridos → Ósidos (Oligosacáridos y Polisacáridos)
+                    </div>
+
+                    <div class="key-point">
+                        3️⃣ <strong>IMPORTANCIA DENTAL:</strong> Precursores cariógenos en la boca
+                    </div>
+
+                    <div class="key-point">
+                        4️⃣ <strong>ISÓMEROS:</strong> D/L según hidroxilo del penúltimo carbono
+                    </div>
+
+                    <div class="key-point">
+                        5️⃣ <strong>ESTRUCTURAS CÍCLICAS:</strong> Anómeros α y β según posición en el anillo
+                    </div>
+
+                    <div class="key-point">
+                        6️⃣ <strong>TRANSPORTADORES:</strong> GLUT4 es el ÚNICO dependiente de insulina
+                    </div>
+
+                    <div class="key-point">
+                        7️⃣ <strong>DIGESTIÓN:</strong> Comienza en la boca con α-amilasa salival
+                    </div>
+
+                    <div class="key-point">
+                        8️⃣ <strong>GLICÓLISIS:</strong> 10 reacciones, 3 irreversibles (regulables)
+                    </div>
+
+                    <div class="key-point">
+                        9️⃣ <strong>GLUCÓGENO:</strong> Dura 24 horas, se ramifica para velocidad de uso
+                    </div>
+
+                    <div class="key-point">
+                        🔟 <strong>ÓRGANO CLAVE:</strong> Hígado es el único que libera glucosa en ayuno
+                    </div>
+
+                    <div class="key-point" style="background: rgba(255, 0, 110, 0.25); margin-top: 30px;">
+                        ⚠️ <strong>PREGUNTAS FRECUENTES DE EXAMEN:</strong>
+                        <div style="margin-top: 10px;">
+                            • Isómeros D/L según posición del penúltimo OH<br>
+                            • Anómeros α/β según ciclación<br>
+                            • Transportador dependiente de insulina (GLUT4)<br>
+                            • Enzimas regulables de glicólisis (3)<br>
+                            • Órgano que libera glucosa en ayuno (Hígado)<br>
+                            • Glucógeno dura 24 horas<br>
+                            • Carbohidratos son cariógenos<br>
+                            • Nomenclatura: prefijo + nº carbonos + osa
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📚 Guía Completa de Bioquímica - Carbohidratos para Dentística</p>
+            <p>Preparado para examen - Profesor Jorge Ñañez</p>
+            <p style="margin-top: 10px; font-size: 11px;">Última actualización: 2024</p>
+        </div>
+    </main>
+
+    <script>
+        const quizQuestions = [
+            {
+                question: "¿Cuál es la fórmula general de los carbohidratos?",
+                options: ["CH₂O", "(CH₂O)ₙ", "C₆H₁₂O₆", "CHO"],
+                correct: 1,
+                explanation: "La fórmula general es (CH₂O)ₙ donde n > 3"
+            },
+            {
+                question: "¿Qué porcentaje del plato alimenticio representan los carbohidratos?",
+                options: ["25-35%", "45-55%", "55-65%", "75-85%"],
+                correct: 2,
+                explanation: "Los carbohidratos conforman 55-65% de nuestro plato alimenticio"
+            },
+            {
+                question: "¿Cuál es la principal función de los carbohidratos en los tejidos periodontales?",
+                options: ["Estructural", "Energética", "Precursor de moléculas cariógenas", "Lubrificante"],
+                correct: 2,
+                explanation: "Los carbohidratos son precursores de moléculas que utilizan microrganismos bucales, produciendo PEC"
+            },
+            {
+                question: "¿Cuál es la diferencia entre aldosas y cetosas?",
+                options: ["Número de carbonos", "Posición del grupo funcional", "Solubilidad en agua", "Presencia de nitrógeno"],
+                correct: 1,
+                explanation: "Aldosas tienen el doble enlace en C1, cetosas en C2"
+            },
+            {
+                question: "¿Cómo se llama el proceso donde una molécula de azúcar reacciona consigo misma?",
+                options: ["Esterificación", "Glucosilación", "Ciclación", "Deshidratación"],
+                correct: 2,
+                explanation: "La ciclación es cuando el azúcar forma un anillo intramolecular"
+            },
+            {
+                question: "¿Qué tipo de isómeros difieren en la posición del penúltimo hidroxilo?",
+                options: ["Enantiómeros", "Diasteroisómeros", "D/L", "Epímeros"],
+                correct: 2,
+                explanation: "Los isómeros D y L se diferencian por la posición del penúltimo OH"
+            },
+            {
+                question: "¿Cuál es la diferencia entre anómeros α y β?",
+                options: ["Número de carbonos", "Posición del OH anomérico tras ciclación", "Solubilidad", "Reactividad"],
+                correct: 1,
+                explanation: "Los anómeros α tienen el OH abajo, β lo tienen arriba en la estructura cíclica"
+            },
+            {
+                question: "¿Qué es un hemiacetal?",
+                options: ["Un tipo de alcohol", "Un enlace entre aldehído y alcohol", "Un polisacárido", "Una enzima"],
+                correct: 1,
+                explanation: "El hemiacetal es el enlace que se forma entre el grupo aldehído y alcohol en la ciclación"
+            },
+            {
+                question: "¿Cuál es el tipo de anillo que forma una aldohexosa?",
+                options: ["Furanosa", "Piranosa", "Pentosa", "Triosa"],
+                correct: 1,
+                explanation: "Las aldohexosas forman anillos de piranosa (6 miembros) con C5 y C1"
+            },
+            {
+                question: "¿Cuál de estos es un polisacárido de reserva energética?",
+                options: ["Celulosa", "Quitina", "Glucógeno", "Heparina"],
+                correct: 2,
+                explanation: "El glucógeno es el polisacárido de reserva en animales"
+            },
+            {
+                question: "¿Dónde se encuentra el glucógeno en el cuerpo humano?",
+                options: ["Solo en hígado", "Hígado y cerebro", "Hígado y músculo esquelético", "Tejido adiposo"],
+                correct: 2,
+                explanation: "El glucógeno se encuentra principalmente en hígado y músculo esquelético"
+            },
+            {
+                question: "¿Cuál es la estructura más dura del cuerpo humano que contiene condroitín sulfato?",
+                options: ["Hueso", "Dentina", "Esmalte", "Cartílago"],
+                correct: 1,
+                explanation: "La dentina es la estructura más dura del cuerpo humano y contiene condroitín sulfato"
+            },
+            {
+                question: "¿Qué enzima comienza la digestión de carbohidratos?",
+                options: ["Lipasa", "Protasa", "α-Amilasa salival", "Lactasa"],
+                correct: 2,
+                explanation: "La α-amilasa salival inicia la digestión en la boca"
+            },
+            {
+                question: "¿Qué ocurre en el estómago con los carbohidratos?",
+                options: ["Se digieren completamente", "Nada, continúan sin cambios", "Se absorben", "Se transforman"],
+                correct: 1,
+                explanation: "En el estómago no hay enzimas para carbohidratos y se inhibe la amilasa salival"
+            },
+            {
+                question: "¿Cuál es la función de la hormona SECRETINA?",
+                options: ["Aumentar insulina", "Estimular páncreas", "Detener gluconeogénesis", "Absorber grasas"],
+                correct: 1,
+                explanation: "La secretina estimula el páncreas para producir bicarbonato"
+            },
+            {
+                question: "¿Qué enzimas de las vellosidades intestinales degradan los disacáridos?",
+                options: ["Amilasas", "Oligosacarridasas", "Lipasas", "Proteasas"],
+                correct: 1,
+                explanation: "Las oligosacarridasas incluyen lactasa, sacarasa y glucosidasa"
+            },
+            {
+                question: "¿Cuál es el valor normal de glucosa en sangre?",
+                options: ["3-4 mM", "4-5 mM", "6-7 mM", "8-9 mM"],
+                correct: 1,
+                explanation: "Los valores normales son 4-5 mM (70-100 mg/dL)"
+            },
+            {
+                question: "¿Cuál es el ÚNICO transportador de glucosa dependiente de insulina?",
+                options: ["GLUT 1", "GLUT 2", "GLUT 3", "GLUT 4"],
+                correct: 3,
+                explanation: "GLUT 4 es el único transportador estimulado por insulina"
+            },
+            {
+                question: "¿Dónde se encuentra el transportador GLUT 2?",
+                options: ["Cerebro", "Eritrocitos", "Hígado y páncreas", "Músculo"],
+                correct: 2,
+                explanation: "GLUT 2 está en hígado, páncreas, intestino y riñón"
+            },
+            {
+                question: "¿Cuál es la función principal de SGLT1?",
+                options: ["Transporte facilitado", "Transporte activo secundario dependiente de sodio", "Difusión simple", "Endocitosis"],
+                correct: 1,
+                explanation: "SGLT1 es un transportador activo secundario que requiere sodio"
+            },
+            {
+                question: "¿Cuántas reacciones tiene la glicólisis?",
+                options: ["5", "10", "15", "20"],
+                correct: 1,
+                explanation: "La glicólisis tiene 10 reacciones"
+            },
+            {
+                question: "¿Cuántas de las reacciones de glicólisis son irreversibles?",
+                options: ["1", "2", "3", "4"],
+                correct: 2,
+                explanation: "Hay 3 reacciones irreversibles donde ocurren las regulaciones"
+            },
+            {
+                question: "¿Cuáles son las enzimas que catalizan las reacciones irreversibles de glicólisis?",
+                options: ["Deshidrogenasa, isomerasa, aldolasa", "Hexoquinasa, fosfofructoquinasa, piruvatoquinasa", "Liasa, ligasa, transferasa", "Oxidasa, reductasa, hidrolasa"],
+                correct: 1,
+                explanation: "Las 3 enzimas regulables son: hexoquinasa, fosfofructoquinasa-1 y piruvatoquinasa"
+            },
+            {
+                question: "¿Cuántos ATP netos produce la glicólisis en anaerobiosis?",
+                options: ["2 ATP", "4 ATP", "32 ATP", "30 ATP"],
+                correct: 0,
+                explanation: "En anaerobiosis se producen 2 ATP netos (4 generados - 2 invertidos)"
+            },
+            {
+                question: "¿Cuántos ATP se producen en aerobiosis por glucosa?",
+                options: ["2-4", "10-15", "30-32", "40-50"],
+                correct: 2,
+                explanation: "En aerobiosis se producen 30-32 ATP por glucosa"
+            },
+            {
+                question: "¿Qué es la gluconeogénesis?",
+                options: ["Síntesis de glucógeno", "Degradación de glucosa", "Síntesis de glucosa a partir de precursores no glucídicos", "Transporte de glucosa"],
+                correct: 2,
+                explanation: "La gluconeogénesis es la síntesis de novo de glucosa a partir de piruvato, lactato, glicerol o aminoácidos"
+            },
+            {
+                question: "¿Cuáles son los precursores de gluconeogénesis?",
+                options: ["Glucosa y fructosa", "Lípidos y proteínas", "Piruvato, lactato, glicerol y aminoácidos", "Solo ácidos grasos"],
+                correct: 2,
+                explanation: "Los precursores son: piruvato, lactato, glicerol y aminoácidos"
+            },
+            {
+                question: "¿Cuál es el órgano que libera glucosa en ayuno?",
+                options: ["Músculo", "Páncreas", "Hígado", "Adiposo"],
+                correct: 2,
+                explanation: "Solo el hígado tiene glucosa 6-fosfatasa, permitiendo liberar glucosa"
+            },
+            {
+                question: "¿Por qué el músculo NO puede liberar glucosa en ayuno?",
+                options: ["Porque no tiene glucógeno", "Porque no tiene glucosa 6-fosfatasa", "Porque está inactivo", "Porque no consume glucosa"],
+                correct: 1,
+                explanation: "El músculo carece de glucosa 6-fosfatasa y por eso no libera glucosa"
+            },
+            {
+                question: "¿Cuánto tiempo dura el glucógeno en el cuerpo?",
+                options: ["2 horas", "12 horas", "24 horas", "48 horas"],
+                correct: 2,
+                explanation: "El glucógeno dura aproximadamente 24 horas"
+            },
+            {
+                question: "¿Cuál es el ciclo donde el músculo produce lactato que el hígado convierte en glucosa?",
+                options: ["Ciclo de Kreb", "Ciclo de Cori", "Ciclo de Calvin", "Ciclo de Citrato"],
+                correct: 1,
+                explanation: "El ciclo de Cori o ciclo lactato-glucosa es el proceso descrito"
+            },
+            {
+                question: "¿Qué produce la enzima glucógeno sintasa?",
+                options: ["Degradación de glucógeno", "Síntesis de glucosa", "Síntesis de glucógeno", "Ramificación de glucógeno"],
+                correct: 2,
+                explanation: "La glucógeno sintasa sintetiza glucógeno, integrando glucosa"
+            },
+            {
+                question: "¿Qué produce la enzima ramificante del glucógeno?",
+                options: ["Enlaces α 1-4", "Enlaces α 1-6", "Enlaces β 1-4", "Enlaces glucosídicos"],
+                correct: 1,
+                explanation: "La enzima ramificante crea enlaces α 1-6 para ramificar"
+            },
+            {
+                question: "¿Qué es una ISOENZIMA?",
+                options: ["Enzima inhibida", "Misma enzima en órganos diferentes", "Enzima inactiva", "Enzima reguladora"],
+                correct: 1,
+                explanation: "Una isoenzima es la misma enzima presente en diferentes órganos"
+            },
+            {
+                question: "¿Cuáles son las isoenzimas de piruvatoquinasa?",
+                options: ["A y B", "L y M", "1 y 2", "Alfa y Beta"],
+                correct: 1,
+                explanation: "L está en hígado, M en músculo y cerebro"
+            },
+            {
+                question: "¿Qué órgano consume glucosa constantemente para obtener energía?",
+                options: ["Hígado", "Músculo", "Cerebro", "Adiposo"],
+                correct: 2,
+                explanation: "El cerebro consume ~144 g/día y depende completamente de glucosa"
+            },
+            {
+                question: "¿Cuáles son los disacáridos de importancia fisiológica?",
+                options: ["Sacarosa y maltosa", "Lactosa, sacarosa y maltosa", "Solo glucosa", "Todos los anteriores"],
+                correct: 1,
+                explanation: "Los principales son: sacarosa, lactosa y maltosa"
+            },
+            {
+                question: "¿Qué carbohidrato forma la leche?",
+                options: ["Sacarosa", "Glucosa", "Lactosa", "Fructosa"],
+                correct: 2,
+                explanation: "La leche contiene lactosa (galactosa + glucosa)"
+            },
+            {
+                question: "¿Cuál es la importancia clínica de la galactosemia hereditaria?",
+                options: ["Diarrea", "Flatulencia", "Cataratas", "Inflamación"],
+                correct: 2,
+                explanation: "La galactosemia hereditaria puede causar cataratas"
+            },
+            {
+                question: "¿Qué significa que un carbohidrato sea 'cariógeno'?",
+                options: ["Que se disuelve en agua", "Que produce caries", "Que es dulce", "Que está ramificado"],
+                correct: 1,
+                explanation: "Cariógeno significa que produce caries al ser metabolizado por bacterias"
+            },
+            {
+                question: "¿Qué proceso ocurre cuando falta una enzima de oligosacarridasas?",
+                options: ["Metabolismo normal", "Intolerancia al alimento", "Absorción aumentada", "Síntesis de glucógeno"],
+                correct: 1,
+                explanation: "Si falta una enzima (ej: lactasa), nos volvemos intolerantes a ese alimento"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+
+        function initializeQuiz() {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = '';
+
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question ${index === 0 ? 'active' : ''}`;
+                questionDiv.id = `question-${index}`;
+
+                let optionsHTML = q.options.map((option, optIndex) => `
+                    <label class="option">
+                        <input type="radio" name="question-${index}" value="${optIndex}" onchange="handleAnswer(${index}, ${optIndex})">
+                        <span>${option}</span>
+                    </label>
+                `).join('');
+
+                questionDiv.innerHTML = `
+                    <div class="question-title">${index + 1}. ${q.question}</div>
+                    ${optionsHTML}
+                    <div class="feedback" id="feedback-${index}"></div>
+                `;
+
+                quizContent.appendChild(questionDiv);
+            });
+
+            updateProgress();
+        }
+
+        function handleAnswer(questionIndex, selectedOption) {
+            userAnswers[questionIndex] = selectedOption;
+            const question = quizQuestions[questionIndex];
+            const feedbackDiv = document.getElementById(`feedback-${questionIndex}`);
+
+            if (selectedOption === question.correct) {
+                feedbackDiv.className = 'feedback show correct';
+                feedbackDiv.textContent = '✓ ¡Correcto! ' + question.explanation;
+            } else {
+                feedbackDiv.className = 'feedback show incorrect';
+                feedbackDiv.textContent = '✗ Incorrecto. ' + question.explanation;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                document.getElementById(`question-${currentQuestion}`).classList.remove('active');
+                currentQuestion++;
+                document.getElementById(`question-${currentQuestion}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                document.getElementById(`question-${currentQuestion}`).classList.remove('active');
+                currentQuestion--;
+                document.getElementById(`question-${currentQuestion}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('questionCounter').textContent = `Pregunta ${currentQuestion + 1} de ${quizQuestions.length}`;
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (currentQuestion === 0) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'block';
+            }
+
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    score++;
+                }
+            });
+
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            const scoreCard = document.getElementById('scoreCard');
+            const finalScore = document.getElementById('finalScore');
+            const scoreMessage = document.getElementById('scoreMessage');
+
+            finalScore.textContent = percentage + '%';
+
+            if (percentage >= 90) {
+                scoreMessage.textContent = '🌟 ¡Excelente! Estás listo para el examen';
+            } else if (percentage >= 75) {
+                scoreMessage.textContent = '✓ ¡Muy bien! Repasa algunos temas';
+            } else if (percentage >= 60) {
+                scoreMessage.textContent = '⚠️ Bien, pero estudia más';
+            } else {
+                scoreMessage.textContent = '📚 Necesitas estudiar más temas';
+            }
+
+            scoreCard.style.display = 'block';
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('prevBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        function openSection(sectionId) {
+            // Hide all containers
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            // Show selected container
+            document.getElementById(sectionId).classList.add('active');
+            // Close menu
+            document.getElementById('menu').classList.remove('active');
+
+            // Initialize quiz if needed
+            if (sectionId === 'quiz' && !quizStarted) {
+                initializeQuiz();
+                quizStarted = true;
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSection(element) {
+            const section = element.closest('.section');
+            section.classList.toggle('expanded');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            openSection('intro');
+        });
+    </script>
+</body>
+</html>
